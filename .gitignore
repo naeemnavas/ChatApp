@@ -1,0 +1,74 @@
+# ===========================
+# Dependencies
+# ===========================
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# ===========================
+# Build Output (Vite/React)
+# ===========================
+client/dist/
+client/dist-ssr/
+client/.vite/
+
+# ===========================
+# Database (SQLite)
+# ===========================
+server/chat.db
+server/chat.db-shm
+server/chat.db-wal
+*.db
+*.db-shm
+*.db-wal
+
+# ===========================
+# Uploaded Files
+# ===========================
+server/uploads/
+
+# ===========================
+# Environment Variables
+# ===========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+server/.env
+client/.env
+
+# ===========================
+# Logs
+# ===========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===========================
+# OS Files
+# ===========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===========================
+# Editor / IDE
+# ===========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ===========================
+# Misc
+# ===========================
+.cache/
+.temp/
+*.local

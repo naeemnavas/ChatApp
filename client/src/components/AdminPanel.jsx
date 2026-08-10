@@ -344,7 +344,7 @@ export default function AdminPanel({ onClose, onUsersChanged }) {
                       )}
                     </td>
                     <td style={styles.td}>
-                      {new Date(u.created_at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
+                      {new Date(u.created_at.replace(' ', 'T') + (u.created_at.endsWith('Z') ? '' : 'Z')).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
                     </td>
                     <td style={styles.td}>
                       {!u.is_admin && (

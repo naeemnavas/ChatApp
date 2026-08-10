@@ -82,6 +82,9 @@ io.on('connection', (socket) => {
 
   // Join a DM room (sorted IDs so both users share the same room)
   socket.on('join_room', ({ userId }) => {
+    if (socket.currentRoom) {
+      socket.leave(socket.currentRoom);
+    }
     const roomId = [socket.user.id, parseInt(userId)].sort((a, b) => a - b).join('_');
     socket.join(roomId);
     socket.currentRoom = roomId;

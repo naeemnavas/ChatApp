@@ -40,29 +40,37 @@ router.get('/:userId', authenticateToken, (req, res) => {
   }
 
   const messages = db.prepare(`
-    SELECT
-      m.id, m.sender_id, m.receiver_id, m.content, m.image_url, m.type, m.created_at,
-      u.username as sender_username,
-      u.display_name as sender_display_name,
-      u.avatar_color as sender_avatar_color
-    FROM messages m
-    JOIN users u ON u.id = m.sender_id
-    WHERE (m.sender_id = ? AND m.receiver_id = ?)
-       OR (m.sender_id = ? AND m.receiver_id = ?)
-    ORDER BY m.created_at ASC
-    LIMIT 200
+    SELECT * FROM (
+      SELECT
+        m.id, m.sender_id, m.receiver_id, m.content, m.image_url, m.type, m.created_at,
+        u.username as sender_username,
+        u.display_name as sender_display_name,
+        u.avatar_color as sender_avatar_color
+      FROM messages m
+      JOIN users u ON u.id = m.sender_id
+      WHERE (m.sender_id = ? AND m.receiver_id = ?)
+         OR (m.sender_id = ? AND m.receiver_id = ?)
+      ORDER BY m.created_at DESC, m.id DESC
+      LIMIT 200
+    ) sub
+    ORDER BY created_at ASC, id ASC
   `).all(myId, otherId, otherId, myId);
 
   res.json(messages);
 });
 
 // POST /api/messages/upload — upload an image, returns its URL
-router.post('/upload', authenticateToken, upload.single('image'), (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ error: 'No image uploaded' });
-  }
-  const imageUrl = `/uploads/${req.file.filename}`;
-  res.json({ imageUrl });
+router.post('/upload', authenticateToken, (req, res) => {
+  upload.single('image')(req, res, function (err) {
+    if (err) {
+      return res.status(400).json({ error: err.message });
+    }
+    if (!req.file) {
+      return res.status(400).json({ error: 'No image uploaded' });
+    }
+    const imageUrl = `/uploads/${req.file.filename}`;
+    res.json({ imageUrl });
+  });
 });
 
 module.exports = router;

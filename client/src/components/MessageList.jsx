@@ -8,12 +8,14 @@ export default function MessageList({ messages, currentUser, typingUser }) {
   }, [messages, typingUser]);
 
   function formatTime(dateStr) {
-    const d = new Date(dateStr + (dateStr.endsWith('Z') ? '' : 'Z'));
+    const isoStr = dateStr.replace(' ', 'T');
+    const d = new Date(isoStr + (isoStr.endsWith('Z') ? '' : 'Z'));
     return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   }
 
   function formatDate(dateStr) {
-    const d = new Date(dateStr + (dateStr.endsWith('Z') ? '' : 'Z'));
+    const isoStr = dateStr.replace(' ', 'T');
+    const d = new Date(isoStr + (isoStr.endsWith('Z') ? '' : 'Z'));
     const today = new Date();
     const yesterday = new Date(today);
     yesterday.setDate(yesterday.getDate() - 1);
